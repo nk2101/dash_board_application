@@ -1,0 +1,292 @@
+/* ============================================================
+   InterviewForm.css
+   Dedicated styles for the MNC Interview Application Form
+   ============================================================ */
+
+/* ─── Base Form Layout ───────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+.interview-form-container {
+  min-height: 100vh;
+  padding: 48px 24px;
+  /* display: contents; */
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.16), transparent 20%),
+    linear-gradient(180deg, #040816 0%, #08132a 45%, #02050f 100%);
+}
+
+.interview-form {
+  width: 100%;
+  max-width: 1040px;
+  background: rgba(8, 13, 38, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 32px;
+  box-shadow: 0 34px 120px rgba(0, 0, 0, 0.35);
+  padding: 44px 42px;
+}
+
+.interview-form h1 {
+  font-size: 3rem;
+  margin-bottom: 26px;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.interview-form section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+  margin-bottom: 36px;
+  align-items: start;
+}
+
+.interview-form section h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 18px;
+  font-size: 1.75rem;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.interview-form label {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.96rem;
+}
+
+.interview-form input,
+.interview-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.interview-form input::placeholder,
+.interview-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+.interview-form input:focus,
+.interview-form textarea:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+  background: rgba(10, 18, 34, 0.98);
+}
+
+.interview-form textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.interview-form input[type="file"] {
+  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.button-row button {
+  min-width: 170px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button-row button[type="submit"] {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #ffffff;
+  box-shadow: 0 16px 30px rgba(79, 70, 229, 0.28);
+}
+
+.button-row button[type="button"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.button-row button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .interview-form {
+    padding: 32px 24px;
+  }
+
+  .interview-form section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .interview-form {
+    padding: 28px 18px;
+    border-radius: 24px;
+  }
+
+  .interview-form h1 {
+    font-size: 2.2rem;
+  }
+
+  .button-row {
+    gap: 12px;
+  }
+}
+
+/* ─── Form Card ─────────────────────────────────────────────── */
+.interview-form-card {
+  width: 100%;
+  max-width: 750px;
+  background: rgba(17, 17, 40, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 28px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: ifSlideUp 0.5s ease-out;
+}
+
+@keyframes ifSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ─── Card Header ───────────────────────────────────────────── */
+.if-card-header { padding: 32px 40px 24px; border-bottom: 1px solid rgba(99,102,241,0.2); background: rgba(79,70,229,0.05); }
+.if-section-title { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: #f0f0ff; display: flex; align-items: center; gap: 12px; }
+.if-section-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.if-section-desc { font-size: 14px; color: #a0a0c0; margin-left: 48px; }
+
+/* ─── Card Body & Footer ────────────────────────────────────── */
+.if-card-body   { padding: 36px 40px; }
+.if-card-footer { display: flex; align-items: center; justify-content: space-between; padding: 24px 40px; border-top: 1px solid rgba(99,102,241,0.2); background: rgba(10,10,26,0.3); }
+.if-step-counter { font-size: 13px; color: #6060a0; font-weight: 500; }
+
+/* ─── Progress Bar ──────────────────────────────────────────── */
+.if-progress-wrap { width: 100%; max-width: 750px; margin-bottom: 24px; height: 3px; background: #22224a; border-radius: 3px; overflow: hidden; }
+.if-progress-fill { height: 100%; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); transition: width 0.5s cubic-bezier(0.4,0,0.2,1); border-radius: 3px; }
+
+/* ─── Form Layout ───────────────────────────────────────────── */
+.if-row          { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.if-row.if-full  { grid-template-columns: 1fr; }
+.if-row.if-triple{ grid-template-columns: 1fr 1fr 1fr; }
+.if-group        { display: flex; flex-direction: column; gap: 8px; }
+
+/* ─── Labels ────────────────────────────────────────────────── */
+.if-label    { font-size: 13px; font-weight: 600; color: #a0a0c0; text-transform: uppercase; letter-spacing: 0.5px; }
+.if-required { color: #f87171; font-size: 14px; }
+
+/* ─── Inputs / Select / Textarea ────────────────────────────── */
+.if-input, .if-select, .if-textarea {
+  width: 100%; padding: 14px 18px; background: #1a1a35;
+  border: 1px solid rgba(99,102,241,0.2); border-radius: 12px;
+  color: #f0f0ff; font-size: 15px; font-family: 'Inter', sans-serif;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1); outline: none; appearance: none;
+}
+.if-input:focus, .if-select:focus, .if-textarea:focus {
+  border-color: #6366f1; background: rgba(79,70,229,0.08);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+}
+.if-input.if-error, .if-select.if-error, .if-textarea.if-error {
+  border-color: #ef4444; background: rgba(239,68,68,0.05);
+}
+.if-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+.if-field-error { font-size: 12px; color: #f87171; display: flex; align-items: center; gap: 5px; }
+
+/* ─── Radio Chips ───────────────────────────────────────────── */
+.if-radio-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.if-radio-chip  { display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #1a1a35; border: 1px solid rgba(99,102,241,0.2); border-radius: 50px; cursor: pointer; font-size: 14px; font-weight: 500; color: #a0a0c0; transition: all 0.3s ease; user-select: none; }
+.if-radio-chip.if-chip-selected { border-color: #4f46e5; background: rgba(79,70,229,0.2); color: #6366f1; box-shadow: 0 0 12px rgba(79,70,229,0.2); }
+.if-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #6060a0; flex-shrink: 0; }
+.if-radio-chip.if-chip-selected .if-chip-dot { background: #6366f1; }
+
+/* ─── Skill Tags ────────────────────────────────────────────── */
+.if-skills-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.if-skill-tag { padding: 8px 16px; background: #1a1a35; border: 1px solid rgba(99,102,241,0.2); border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; color: #a0a0c0; transition: all 0.3s ease; user-select: none; }
+.if-skill-tag.if-skill-selected { border-color: #06b6d4; background: rgba(6,182,212,0.15); color: #22d3ee; box-shadow: 0 0 10px rgba(6,182,212,0.15); }
+
+/* ─── Range Slider ──────────────────────────────────────────── */
+.if-range-value { font-size: 28px; font-weight: 800; font-family: 'Outfit', sans-serif; background: linear-gradient(135deg,#4f46e5,#06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-align: center; }
+.if-range { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: #22224a; outline: none; cursor: pointer; }
+.if-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#4f46e5,#06b6d4); box-shadow: 0 0 12px rgba(79,70,229,0.5); border: 3px solid #111128; }
+
+/* ─── File Upload Zone ──────────────────────────────────────── */
+.if-upload-zone { border: 2px dashed rgba(99,102,241,0.2); border-radius: 20px; padding: 36px; text-align: center; cursor: pointer; transition: all 0.3s ease; background: #1a1a35; position: relative; overflow: hidden; }
+.if-upload-zone:hover { border-color: #6366f1; background: rgba(79,70,229,0.05); }
+.if-upload-zone.if-drag-over { border-color: #4f46e5; background: rgba(79,70,229,0.1); box-shadow: 0 0 20px rgba(79,70,229,0.2); }
+.if-file-selected { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; margin-top: 12px; color: #10b981; font-size: 14px; }
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+.if-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 50px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; border: none; outline: none; }
+.if-btn-primary  { background: linear-gradient(135deg,#4f46e5,#06b6d4); color: white; box-shadow: 0 4px 20px rgba(79,70,229,0.4); }
+.if-btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,70,229,0.5); }
+.if-btn-secondary { background: #1a1a35; color: #a0a0c0; border: 1px solid rgba(99,102,241,0.2); }
+.if-btn-secondary:hover { background: #22224a; color: #f0f0ff; }
+.if-btn-success  { background: linear-gradient(135deg,#10b981,#06b6d4); color: white; box-shadow: 0 4px 20px rgba(16,185,129,0.4); }
+.if-btn-success:hover  { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(16,185,129,0.5); }
+.if-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* ─── Success Screen ────────────────────────────────────────── */
+.if-success-screen { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 60px 40px; animation: ifFadeScale 0.6s ease-out; }
+@keyframes ifFadeScale { from { opacity:0; transform:scale(0.9); } to { opacity:1; transform:scale(1); } }
+.if-success-icon  { width:100px; height:100px; border-radius:50%; background: linear-gradient(135deg,rgba(16,185,129,0.2),rgba(6,182,212,0.2)); border:2px solid rgba(16,185,129,0.4); display:flex; align-items:center; justify-content:center; font-size:48px; margin-bottom:28px; box-shadow:0 0 40px rgba(16,185,129,0.3); animation: ifBounceIn 0.6s ease-out 0.2s both; }
+@keyframes ifBounceIn { 0%{transform:scale(0) rotate(-10deg);} 60%{transform:scale(1.15) rotate(3deg);} 100%{transform:scale(1) rotate(0deg);} }
+.if-app-id-box   { padding:20px 32px; background:rgba(79,70,229,0.1); border:1px solid rgba(99,102,241,0.2); border-radius:20px; margin-bottom:32px; }
+.if-app-id-value { font-family:'Outfit',sans-serif; font-size:24px; font-weight:700; background:linear-gradient(135deg,#4f46e5,#06b6d4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+/* ─── Toast ─────────────────────────────────────────────────── */
+.if-toast { position:fixed; bottom:30px; right:30px; padding:16px 24px; background:#1a1a35; border:1px solid rgba(99,102,241,0.2); border-radius:12px; display:flex; align-items:center; gap:12px; font-size:14px; font-weight:500; color:#f0f0ff; z-index:999; animation:ifToastIn 0.4s ease-out; max-width:350px; }
+.if-toast.if-toast-error   { border-color: rgba(239,68,68,0.4); }
+.if-toast.if-toast-success { border-color: rgba(16,185,129,0.4); }
+@keyframes ifToastIn { from{opacity:0;transform:translateX(50px);} to{opacity:1;transform:translateX(0);} }
+
+/* ─── Stepper ───────────────────────────────────────────────── */
+.if-stepper { display:flex; align-items:center; justify-content:center; }
+.if-step-item { display:flex; flex-direction:column; align-items:center; flex:1; position:relative; }
+.if-step-item:not(:last-child)::after { content:''; position:absolute; top:20px; left:60%; width:80%; height:2px; background:#22224a; z-index:0; }
+.if-step-item.if-step-completed:not(:last-child)::after { background:linear-gradient(135deg,#4f46e5,#06b6d4); }
+.if-step-bubble { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; border:2px solid #22224a; background:#1a1a35; color:#6060a0; position:relative; z-index:1; transition:all 0.3s ease; }
+.if-step-item.if-step-active .if-step-bubble    { background:linear-gradient(135deg,#4f46e5,#06b6d4); border-color:#4f46e5; color:white; box-shadow:0 0 20px rgba(79,70,229,0.5); transform:scale(1.1); }
+.if-step-item.if-step-completed .if-step-bubble { background:#10b981; border-color:#10b981; color:white; box-shadow:0 0 15px rgba(16,185,129,0.4); }
+.if-step-label { margin-top:10px; font-size:11px; font-weight:600; color:#6060a0; text-transform:uppercase; letter-spacing:0.5px; text-align:center; }
+.if-step-item.if-step-active .if-step-label    { color:#6366f1; }
+.if-step-item.if-step-completed .if-step-label { color:#10b981; }
+
+/* ─── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .if-card-header, .if-card-body, .if-card-footer { padding: 24px 20px; }
+  .if-row, .if-row.if-triple { grid-template-columns: 1fr; }
+  .if-review-grid { grid-template-columns: 1fr; }
+  .if-success-screen { padding: 40px 20px; }
+  .if-pipeline { flex-direction: column; align-items: center; }
+  .if-step-bubble { width: 34px; height: 34px; font-size: 13px; }
+  .if-step-label  { font-size: 9px; }
+}
